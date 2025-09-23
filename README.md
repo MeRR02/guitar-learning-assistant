@@ -2,7 +2,8 @@
 
 This program must:
 
-- **Help you** to learn how to play all the notes across the fingerboard, from fret 1 to 12 on each string.  
+- **Help you** to learn how to play all the notes across the fingerboard, from fret 1 to 12 on each string.
+- Likely include a **user interface** for more intuitive use.
 - **Show a menu** to select which step of the practice will be reproduced:
 
 ### Step 1
@@ -29,9 +30,4 @@ During each step, the program must show an option to:
 1. Return to the previous step  
 2. Repeat the current step  
 3. Proceed to the next step  
-4. Return to the menu  
-
----
-
-### Future Enhancements
-- Likely include a **user interface** for more intuitive use.  
+4. Return to the menu    
