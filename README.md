@@ -32,5 +32,4 @@ During each step, the program must show an option to:
 3. Proceed to the next step  
 4. Return to the menu    
 
-<a href="https://www.flaticon.com/free-icons/guitar-pick" title="guitar pick icons">Guitar pick icons created by Freepik - Flaticon</a>
-https://colorhunt.co/palette/22283131363f76abaeeeeeee
+Color palette: https://colorhunt.co/palette/22283131363f76abaeeeeeee
