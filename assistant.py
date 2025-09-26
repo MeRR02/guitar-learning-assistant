@@ -28,9 +28,6 @@ class GuitarAssistant:
         self.root.geometry("1800x500")
         self.root.resizable(False, False)
         self.root.configure(bg="#EEEEEE")
-        self.icon = PhotoImage(file="guitar-pick.png")
-        self.root.iconphoto(False, self.icon)
-
 
         self.notes = ["Do", "Re", "Mi", "Fa", "Sol", "La", "Si"]
         self.mixed_notes = []
