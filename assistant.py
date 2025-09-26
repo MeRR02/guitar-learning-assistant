@@ -1,9 +1,10 @@
 import random
 from tkinter import *
 from diagram import diagram
+from metronome import Metronome
 
 BUTTON_STYLE = {
-    "width": 20, "height": 3,
+    "width": 20, "height": 2,
     "bg": "#76ABAE", "fg": "#EEEEEE",
     "font": ("Helvetica", 20, "bold"),
     "activebackground": "#EEEEEE",
@@ -24,7 +25,7 @@ class GuitarAssistant:
     def __init__(self):
         self.root = Tk()
         self.root.title("Guitar Learning Assistant")
-        self.root.geometry("1800x550")
+        self.root.geometry("1800x500")
         self.root.resizable(False, False)
         self.root.configure(bg="#EEEEEE")
         self.icon = PhotoImage(file="guitar-pick.png")
@@ -66,10 +67,12 @@ class GuitarAssistant:
         button_one.grid(column=0, row=0, pady=5, padx=5)
         button_two = Button(menu, text="MIX NOTES", command=lambda: print("Step 2"), **BUTTON_STYLE, cursor="hand2")
         button_two.grid(column=0, row=1, pady=5, padx=5)
-        button_three = Button(menu, text="40 BPM", command=lambda: print("Step 3"), **BUTTON_STYLE, cursor="hand2")
+        button_three = Button(menu, text="40 BPM", command=self.start_metronome_40, **BUTTON_STYLE, cursor="hand2")
         button_three.grid(column=0, row=2, pady=5, padx=5)
-        button_four = Button(menu, text="80 BPM", command=lambda: print("Step 4"), **BUTTON_STYLE, cursor="hand2")
+        button_four = Button(menu, text="80 BPM", command=self.start_metronome_80, **BUTTON_STYLE, cursor="hand2")
         button_four.grid(column=0, row=3, pady=5, padx=5)
+        button_five = Button(menu, text="STOP METRONOME", command=self.stop_metronome, **BUTTON_STYLE, cursor="hand2")
+        button_five.grid(column=0, row=4, pady=5, padx=5)
 
     def start(self):
         self.mixed_notes = random.sample(self.notes, len(self.notes))
@@ -91,6 +94,22 @@ class GuitarAssistant:
         if self.index > 0:
             self.index -= 1
             self.show_note()
+    
+    def start_metronome_40(self):
+        if hasattr(self, 'metronome'):
+            self.metronome.stop()
+        self.metronome = Metronome(40)
+        self.metronome.start()
+    
+    def start_metronome_80(self):
+        if hasattr(self, 'metronome'):
+            self.metronome.stop()
+        self.metronome = Metronome(80)
+        self.metronome.start()
+    
+    def stop_metronome(self):
+        if hasattr(self, 'metronome'):
+            self.metronome.stop()
 
 
 if __name__ == "__main__":
